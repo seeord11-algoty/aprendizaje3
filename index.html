@@ -361,6 +361,13 @@
   .pager .btn[disabled] { opacity: .35; cursor: default; }
   .kbd { font-size: .8rem; color: var(--muted); }
   .count { text-align: center; }
+  .time-badge {
+    display: inline-flex; align-items: center; gap: 6px; margin: 0 0 10px;
+    font-size: .82rem; font-weight: 700; color: var(--muted);
+    background: var(--card); border: 1px solid var(--line); border-radius: 999px; padding: 3px 11px 3px 8px;
+  }
+  .time-badge svg { flex: none; }
+  @media print { .time-badge { display: none; } }
   .count small { display: block; font-size: .78rem; }
   .next-name { font-weight: 400; opacity: .85; }
 
@@ -428,12 +435,12 @@
 <main id="main">
 
   <!-- 1 · INICIO -->
-  <section class="screen" id="inicio" data-title="Inicio" aria-labelledby="t-inicio">
+  <section class="screen" id="inicio" data-time="30" data-title="Inicio" aria-labelledby="t-inicio">
     <div class="hero">
       <div>
-        <p class="kicker">GC Equipo 1. Técnicas de Aprendizaje Autónomo, Ingeniería en Inteligencia Artificial y Ciencia de Datos, Universidad del Cauca.</p>
+        <p class="kicker">GC Equipo 1 · Técnicas de Aprendizaje Autónomo · Universidad del Cauca</p>
         <h1 id="t-inicio">Protocolo del GC Equipo 1 para organizar el tiempo y cumplir metas</h1>
-        <p class="lead">Así vamos a trabajar los tres, semana a semana, mientras aprendemos análisis de datos para el proyecto integrador. El recorrido toma unos 5 minutos.</p>
+        <p class="lead">Así trabajamos los tres, semana a semana, mientras aprendemos análisis de datos. <b>Recorrido: 5 minutos.</b></p>
         <div class="nota" role="note">
           <strong>Nuestra meta</strong>
           Del 14 al 23 de diciembre de 2026, aprender análisis exploratorio de datos en Python.
@@ -473,22 +480,22 @@
   </section>
 
   <!-- 2 · LA SEMANA -->
-  <section class="screen" id="semana" data-title="La semana" aria-labelledby="t-semana" hidden>
+  <section class="screen" id="semana" data-time="40" data-title="La semana" aria-labelledby="t-semana" hidden>
     <h2 id="t-semana">La semana en un vistazo</h2>
-    <p class="lead">El domingo revisamos cómo nos fue y planeamos la semana siguiente. En ese ciclo se juntan los cinco componentes.</p>
+    <p class="lead">Cada domingo revisamos y planeamos. En ese ciclo se juntan los cinco componentes.</p>
     <div class="cols">
       <div>
         <div class="cycle" role="group" aria-label="Pasos del ciclo semanal">
-          <button class="step" type="button" aria-pressed="false" data-step="0"><span class="n">1</span><b>Domingo: revisar</b><p>Cada uno explica su avance; retroalimentación y semáforo.</p><div class="tags">Meta y comunidad</div></button>
-          <button class="step" type="button" aria-pressed="false" data-step="1"><span class="n">2</span><b>Domingo: planear</b><p>Tareas con responsable en Miro y 4 bloques en Calendar.</p><div class="tags">Equipo y tiempo</div></button>
+          <button class="step" type="button" aria-pressed="false" data-step="0"><span class="n">1</span><b>Domingo: revisar</b><p>Cada uno explica su avance y sacamos el semáforo.</p><div class="tags">Meta y comunidad</div></button>
+          <button class="step" type="button" aria-pressed="false" data-step="1"><span class="n">2</span><b>Domingo: planear</b><p>Tareas en Miro y 4 bloques en Calendar.</p><div class="tags">Equipo y tiempo</div></button>
           <div class="hub">
             <svg width="34" height="34" viewBox="0 0 34 34" aria-hidden="true"><path d="M17 4a13 13 0 1 1-12.3 8.8" fill="none" stroke="#2E8B57" stroke-width="3" stroke-linecap="round"/><path d="M2 8.5 4.9 13l4.6-2.4" fill="none" stroke="#2E8B57" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/></svg>
             <div><b>Meta: análisis exploratorio en Python</b><br><span class="soft">del 14 al 23 de diciembre</span></div>
           </div>
-          <button class="step" type="button" aria-pressed="false" data-step="3"><span class="n">4</span><b>Antes del domingo: revisar entre pares</b><p>Otro integrante revisa; solo así la tarea llega a «Hecho».</p><div class="tags">Equipo y herramientas</div></button>
-          <button class="step" type="button" aria-pressed="false" data-step="2"><span class="n">3</span><b>Lunes a sábado: estudiar</b><p>Bloques de 45 min, avance en Colab y dudas al grupo.</p><div class="tags">Tiempo y herramientas</div></button>
+          <button class="step" type="button" aria-pressed="false" data-step="3"><span class="n">4</span><b>Antes del domingo: revisión</b><p>Otro la revisa y pasa a «Hecho».</p><div class="tags">Equipo y herramientas</div></button>
+          <button class="step" type="button" aria-pressed="false" data-step="2"><span class="n">3</span><b>Lunes a sábado: estudiar</b><p>Bloques de 45 min en Colab.</p><div class="tags">Tiempo y herramientas</div></button>
         </div>
-        <p class="order-note">El ciclo va de 1 a 4 y da dos vueltas: del 14 al 20 de diciembre y del 21 al 23, con cierre el miércoles 23.</p>
+        <p class="order-note">Dos vueltas: del 14 al 20 y del 21 al 23 de diciembre. Toca un paso para ver el detalle.</p>
         <div class="sheet step-detail" id="step-detail" aria-live="polite" hidden></div>
       </div>
       <div class="sheet">
@@ -506,59 +513,54 @@
   </section>
 
   <!-- 3 · TIEMPO -->
-  <section class="screen" id="tiempo" data-title="Tiempo" aria-labelledby="t-tiempo" hidden>
+  <section class="screen" id="tiempo" data-time="35" data-title="Tiempo" aria-labelledby="t-tiempo" hidden>
     <h2 id="t-tiempo">Organización del tiempo: bloques de tiempo</h2>
-    <p class="lead">Cada tarea de estudio tiene un espacio fijo en el calendario, con hora de inicio y de cierre, como una cita de trabajo <span class="cite">(Newport, 2016)</span>.</p>
+    <p class="lead">Cada tarea de estudio tiene hora fija en el calendario, como una cita de trabajo <span class="cite">(Newport, 2016)</span>.</p>
     <div class="cols">
       <div>
         <div class="sheet">
           <h3>Por qué esta técnica</h3>
-          <p>Los tres trabajamos y los turnos cambian. Si esperamos a tener tiempo libre, no estudiamos. Con el bloque ya quedó decidido cuándo: «martes 9 p. m., abro Colab» <span class="cite">(Gollwitzer, 1999)</span>.</p>
-          <h3 style="margin-top:16px">Dónde la aplicamos</h3>
-          <p><b>En el estudio:</b> los 4 bloques semanales de cada uno van a la meta de análisis de datos.</p>
-          <p style="margin:0"><b>En las responsabilidades académicas:</b> las entregas, foros y parciales de las otras materias se agendan primero, con su fecha, y los bloques de la meta se acomodan alrededor.</p>
+          <p style="margin:0">Los tres trabajamos y los turnos cambian. Si esperamos tiempo libre, no estudiamos. Con el bloque ya está decidido el cuándo <span class="cite">(Gollwitzer, 1999)</span>.</p>
         </div>
         <div class="sheet" style="margin-top:16px">
           <h3>Ejemplo de semana</h3>
-          <p class="soft">Cada uno ajusta la suya a sus turnos.</p>
           <div class="mini-week" id="mini-week" aria-hidden="true"></div>
-          <p class="soft" style="margin-top:10px">Y: Yulisa. J: Jhon. S: Sebastian. +: comodín. R: reunión.</p>
+          <p class="soft" style="margin:10px 0 0">Y: Yulisa · J: Jhon · S: Sebastian · +: comodín · R: reunión</p>
         </div>
       </div>
       <div class="sheet">
         <h3>Cómo la aplicamos</h3>
         <ol class="rules">
-          <li>Domingo: cada uno agenda 4 bloques de 45 min en Google Calendar, con el nombre de la tarea.</li>
-          <li>Antes de agendar, ordenamos las tareas por urgentes e importantes, como propuso Yulisa con el principio de Eisenhower <span class="cite">(Covey, 1989)</span>: primero lo que vence esa semana en otras materias y después los bloques de la meta.</li>
-          <li>Compartimos el calendario entre los tres.</li>
-          <li>Una tarea por bloque y el celular en silencio. Si cuesta arrancar, 25 min y 5 de pausa <span class="cite">(Cirillo, 2018)</span>.</li>
-          <li>Al cerrar el bloque, movemos la tarjeta en Miro. Como propuso Jhon con el tablero kanban, nadie tiene más de 2 tarjetas en «Haciendo» <span class="cite">(Anderson, 2010)</span>.</li>
-          <li>Sábado: un bloque comodín para lo que se corrió.</li>
+          <li>Domingo: ordenamos tareas por urgente e importante (Eisenhower, propuesta de Yulisa) <span class="cite">(Covey, 1989)</span>.</li>
+          <li>Cada uno agenda 4 bloques de 45 min en Calendar, primero lo que vence en otras materias.</li>
+          <li>Una tarea por bloque, celular en silencio <span class="cite">(Cirillo, 2018)</span>.</li>
+          <li>Al cerrar, movemos la tarjeta en Miro: máximo 2 en «Haciendo» (kanban, propuesta de Jhon) <span class="cite">(Anderson, 2010)</span>.</li>
+          <li>Sábado: bloque comodín para lo que se corrió.</li>
         </ol>
-        <div class="actions"><button class="btn ghost" type="button" data-panel="p-tiempo">Pomodoro, bloques caídos y evidencia</button></div>
+        <div class="actions"><button class="btn ghost" type="button" data-panel="p-tiempo">Dónde la aplicamos, bloques caídos y evidencia</button></div>
       </div>
     </div>
   </section>
 
   <!-- 4 · META -->
-  <section class="screen" id="meta" data-title="Meta" aria-labelledby="t-meta" hidden>
+  <section class="screen" id="meta" data-time="45" data-title="Meta" aria-labelledby="t-meta" hidden>
     <h2 id="t-meta">Meta de aprendizaje y seguimiento</h2>
     <div class="nota" style="max-width:none; transform:rotate(-.4deg); margin-top:18px">
       <strong>Meta</strong>
       Del 14 al 23 de diciembre de 2026, cada integrante aprenderá a cargar, revisar, describir y graficar un conjunto de datos de estudiantes en Python. Lo demostrará el 23 explicando su parte en 5 minutos, sin leer, y con 4 de 5 aciertos en el autoquiz.
     </div>
     <div class="smart">
-      <div><b>S</b><em>Específica</em><p>AED con pandas y matplotlib sobre Student Performance: 649 estudiantes y 33 variables (Cortez, 2008).</p></div>
-      <div><b>M</b><em>Medible</em><p>Cuatro productos en Colab, autoquiz de 4 de 5 y explicación de 5 min.</p></div>
-      <div><b>A</b><em>Alcanzable</em><p>Cada uno: 4 bloques de 45 min del 14 al 19 y 3 del 21 al 23.</p></div>
-      <div><b>R</b><em>Relevante</em><p>Es el primer paso del proyecto integrador, que analiza datos de estudiantes.</p></div>
-      <div><b>T</b><em>Temporal</em><p>Diez días: revisión el domingo 20 y cierre el miércoles 23.</p></div>
+      <div><b>S</b><em>Específica</em><p>AED en pandas sobre Student Performance (Cortez, 2008).</p></div>
+      <div><b>M</b><em>Medible</em><p>4 productos en Colab y autoquiz de 4 de 5.</p></div>
+      <div><b>A</b><em>Alcanzable</em><p>4 bloques de 45 min por semana.</p></div>
+      <div><b>R</b><em>Relevante</em><p>Primer paso del proyecto integrador.</p></div>
+      <div><b>T</b><em>Temporal</em><p>Revisión el 20, cierre el 23.</p></div>
     </div>
 
     <div class="semaforo">
       <div class="sheet calc">
-        <h3>Semáforo semanal (lo retomamos de nuestra guía)</h3>
-        <p class="soft">Avance = tareas en «Hecho» ÷ tareas planeadas en Miro. Prueba con los números de una semana.</p>
+        <h3>Semáforo semanal (de nuestra guía)</h3>
+        <p class="soft">Avance = tareas en «Hecho» ÷ tareas planeadas. Pruébalo.</p>
         <div class="row">
           <div><label for="plan">Tareas planeadas</label><input id="plan" type="number" min="1" max="40" value="8" inputmode="numeric"></div>
           <div><label for="done">Tareas en «Hecho»</label><input id="done" type="number" min="0" max="40" value="6" inputmode="numeric"></div>
@@ -573,7 +575,7 @@
           <li data-band="ambar"><i style="background:var(--ambar)"></i><span><b>Amarillo, 50 a 79 %.</b> Ese domingo movemos bloques o tareas.</span></li>
           <li data-band="rojo"><i style="background:var(--rojo)"></i><span><b>Rojo, menos de 50 %.</b> Bajamos la meta y pedimos ayuda al profesor.</span></li>
         </ul>
-        <p class="soft" style="margin:12px 0 0">Además, cada domingo cada uno responde en la bitácora qué logró, qué le costó, qué le funcionó y qué va a cambiar. Así vemos las dificultades a tiempo y ajustamos.</p>
+        <p class="soft" style="margin:12px 0 0">Y cada domingo, la bitácora: qué logré, qué me costó y qué cambio.</p>
       </div>
     </div>
     <div class="actions">
@@ -583,14 +585,13 @@
   </section>
 
   <!-- 5 · EQUIPO -->
-  <section class="screen" id="equipo" data-title="Equipo" aria-labelledby="t-equipo" hidden>
+  <section class="screen" id="equipo" data-time="35" data-title="Equipo" aria-labelledby="t-equipo" hidden>
     <h2 id="t-equipo">Trabajo en equipo</h2>
-    <p class="lead">Así nos organizamos para construir el protocolo y para aplicarlo desde el 14 de diciembre.</p>
-    <div class="goal"><b>Objetivo común:</b> construir entre los tres, del 9 al 13 de diciembre, un protocolo que apliquemos desde el 14, con aportes visibles en Miro y sin que la carga técnica quede en una sola persona.</div>
+    <div class="goal" style="margin-top:18px"><b>Objetivo común:</b> construir entre los tres un protocolo que apliquemos desde el 14 de diciembre, sin que la carga técnica quede en una sola persona.</div>
     <div class="cols-3">
-      <div class="sheet person"><div class="avatar av-y" role="img" aria-label="Avatar de Yulisa"></div><div><h3>Yulisa Muñoz Campo</h3><div class="role">Coordinación de contenido</div><p>Redacta Equipo y Comunidad y revisa ortografía y APA.</p><p>Deja cada decisión escrita en Miro.</p></div></div>
-      <div class="sheet person"><div class="avatar av-j" role="img" aria-label="Avatar de Jhon"></div><div><h3>Jhon Freeider Ordoñez Troyano</h3><div class="role">Tiempo y seguimiento</div><p>Redacta Tiempo y cronometra el recorrido.</p><p>Lleva los bloques y el semáforo.</p></div></div>
-      <div class="sheet person"><div class="avatar av-s" role="img" aria-label="Avatar de Sebastian"></div><div><h3>Jhoan Sebastian Ordoñez Campo</h3><div class="role">Diseño y herramientas</div><p>Redacta Meta y Herramientas; arma Miro y Genially.</p><p>Da pistas de Python sin hacer la parte del otro.</p></div></div>
+      <div class="sheet person"><div class="avatar av-y" role="img" aria-label="Avatar de Yulisa"></div><div><h3>Yulisa Muñoz Campo</h3><div class="role">Coordinación de contenido</div><p>Redacta Equipo y Comunidad; revisa APA.</p></div></div>
+      <div class="sheet person"><div class="avatar av-j" role="img" aria-label="Avatar de Jhon"></div><div><h3>Jhon Freeider Ordoñez Troyano</h3><div class="role">Tiempo y seguimiento</div><p>Redacta Tiempo; lleva bloques y semáforo.</p></div></div>
+      <div class="sheet person"><div class="avatar av-s" role="img" aria-label="Avatar de Sebastian"></div><div><h3>Jhoan Sebastian Ordoñez Campo</h3><div class="role">Diseño y herramientas</div><p>Redacta Meta y Herramientas; arma Miro y Genially.</p></div></div>
     </div>
     <div class="sheet" style="margin-top:22px">
       <h3>Acuerdos</h3>
@@ -599,15 +600,9 @@
         <li>Toda tarea va a Miro con responsable y fecha.</li>
         <li>Si no vamos a cumplir, avisamos con 24 h.</li>
         <li>Nada pasa a «Hecho» sin la revisión de otro.</li>
-        <li>Sin acuerdo en 10 min, votamos y queda escrito en el marco «Decisiones» de Miro.</li>
+        <li>Sin acuerdo en 10 min, votamos y queda en Miro.</li>
         <li>Nadie entrega una parte que no sepa explicar.</li>
-        <li>Máximo 2 tarjetas en «Haciendo» por persona.</li>
       </ul>
-    </div>
-    <div class="cols-3" style="margin-top:18px">
-      <div class="sheet"><h3>Comunicación</h3><p style="margin:0">WhatsApp para el día a día, Meet para la reunión del domingo y Miro para todo lo que se decide.</p></div>
-      <div class="sheet"><h3>Participación</h3><p style="margin:0">Cada uno redacta una parte y revisa la de otro. En Miro, cada color de nota es un integrante.</p></div>
-      <div class="sheet"><h3>Seguimiento de aportes</h3><p style="margin:0">El marco «Registro de aportes» de Miro guarda fecha, autor y enlace; el historial de Colab lo confirma.</p></div>
     </div>
     <div class="actions">
       <button class="btn ghost" type="button" data-panel="p-canales">Canales, aportes y si alguien no cumple</button>
@@ -616,42 +611,42 @@
   </section>
 
   <!-- 6 · COMUNIDAD -->
-  <section class="screen" id="comunidad" data-title="Comunidad" aria-labelledby="t-comunidad" hidden>
+  <section class="screen" id="comunidad" data-time="25" data-title="Comunidad" aria-labelledby="t-comunidad" hidden>
     <h2 id="t-comunidad">Comunidad de aprendizaje</h2>
-    <p class="lead">Empieza con nosotros tres y se abre al resto del curso en las dos revisiones. Seguimos la idea de comunidad de indagación de Garrison et al. (2000). Estos son nuestros compromisos.</p>
+    <p class="lead">Empieza con nosotros tres y se abre al curso en el foro <span class="cite">(Garrison et al., 2000)</span>.</p>
     <div class="aspects">
-      <div class="sheet aspect"><h3>Participación</h3><ul><li>La duda que nos frene más de 30 min va al grupo, aunque parezca básica.</li><li>El 20 y el 23, un hallazgo en el foro del curso y una respuesta a otro equipo.</li></ul></div>
-      <div class="sheet aspect"><h3>Apoyo mutuo</h3><ul><li>Respondemos con una pista o un ejemplo antes que con la solución completa.</li></ul></div>
-      <div class="sheet aspect"><h3>Intercambio de conocimientos</h3><ul><li>Cada domingo explicamos lo que aprendimos <span class="cite">(Fiorella y Mayer, 2013)</span>.</li><li>Cada recurso útil va a Miro con una línea que diga para qué sirve.</li></ul></div>
+      <div class="sheet aspect"><h3>Participación</h3><ul><li>Duda de más de 30 min: al grupo, aunque parezca básica.</li><li>El 20 y el 23, un aporte en el foro del curso.</li></ul></div>
+      <div class="sheet aspect"><h3>Apoyo mutuo</h3><ul><li>Damos una pista antes que la solución.</li></ul></div>
+      <div class="sheet aspect"><h3>Intercambio de conocimientos</h3><ul><li>Cada domingo explicamos lo que aprendimos <span class="cite">(Fiorella y Mayer, 2013)</span>.</li><li>Recursos útiles, a Miro.</li></ul></div>
       <div class="sheet aspect"><h3>Retroalimentación</h3><ul><li>Tres preguntas: ¿qué buscaba?, ¿cómo va?, ¿qué sigue? <span class="cite">(Hattie y Timperley, 2007)</span>.</li></ul></div>
     </div>
     <div class="actions"><button class="btn ghost" type="button" data-panel="p-presencias">Las tres presencias de la comunidad</button></div>
   </section>
 
   <!-- 7 · HERRAMIENTAS -->
-  <section class="screen" id="herramientas" data-title="Herramientas" aria-labelledby="t-herr" hidden>
+  <section class="screen" id="herramientas" data-time="20" data-title="Herramientas" aria-labelledby="t-herr" hidden>
     <h2 id="t-herr">Herramientas digitales colaborativas</h2>
-    <p class="lead">Usamos cinco herramientas gratuitas y, como tablero de seguimiento, la guía de autorregulación que hicimos en el reto anterior. Abre cada una para ver por qué la elegimos y qué límite tiene.</p>
+    <p class="lead">Cinco herramientas gratuitas y nuestra guía de autorregulación. Abre una para ver por qué y su límite.</p>
     <div class="tools">
-      <details class="tool"><summary><b>Miro</b><span class="fn">Planear: lluvia de ideas, decisiones, tablero de tareas y registro de aportes.</span><span class="plus" aria-hidden="true">+</span></summary>
+      <details class="tool"><summary><b>Miro</b><span class="fn">Tareas, decisiones y registro de aportes.</span><span class="plus" aria-hidden="true">+</span></summary>
         <div class="tool-body"><div><h4>Por qué la elegimos</h4>Los tres vemos y movemos tarjetas al tiempo, y cada nota queda con autor.</div><div><h4>Límite</h4>El plan gratuito permite 3 tableros editables, así que trabajamos todo en un tablero con marcos.</div></div></details>
-      <details class="tool"><summary><b>Genially</b><span class="fn">Presentar el protocolo con botones y páginas de detalle.</span><span class="plus" aria-hidden="true">+</span></summary>
+      <details class="tool"><summary><b>Genially</b><span class="fn">Presentar el protocolo.</span><span class="plus" aria-hidden="true">+</span></summary>
         <div class="tool-body"><div><h4>Por qué la elegimos</h4>Navegación con botones sin programar; se comparte con un enlace.</div><div><h4>Límite</h4>Lleva la marca de Genially y la descarga en PDF es de pago: entregamos el enlace.</div></div></details>
-      <details class="tool"><summary><b>Google Calendar</b><span class="fn">Guardar los bloques de estudio y la reunión del domingo.</span><span class="plus" aria-hidden="true">+</span></summary>
+      <details class="tool"><summary><b>Google Calendar</b><span class="fn">Bloques de estudio y reunión.</span><span class="plus" aria-hidden="true">+</span></summary>
         <div class="tool-body"><div><h4>Por qué la elegimos</h4>Avisa en el celular y se comparte entre los tres.</div><div><h4>Límite</h4>Si alguien no actualiza un cambio de turno, el calendario queda mal; se corrige el mismo día.</div></div></details>
-      <details class="tool"><summary><b>WhatsApp</b><span class="fn">Dudas, avisos y recordatorios del día a día.</span><span class="plus" aria-hidden="true">+</span></summary>
+      <details class="tool"><summary><b>WhatsApp</b><span class="fn">Dudas y avisos del día a día.</span><span class="plus" aria-hidden="true">+</span></summary>
         <div class="tool-body"><div><h4>Por qué la elegimos</h4>Los tres lo revisamos todos los días.</div><div><h4>Límite</h4>Las decisiones se pierden entre mensajes; por eso se pasan a Miro.</div></div></details>
-      <details class="tool"><summary><b>Google Colab y Drive</b><span class="fn">Construir el AED juntos, con historial de versiones.</span><span class="plus" aria-hidden="true">+</span></summary>
+      <details class="tool"><summary><b>Google Colab y Drive</b><span class="fn">El AED en equipo, con historial.</span><span class="plus" aria-hidden="true">+</span></summary>
         <div class="tool-body"><div><h4>Por qué la elegimos</h4>Python sin instalar nada, con historial de versiones.</div><div><h4>Límite</h4>Si dos editan la misma celda se pisan cambios; cada uno trabaja su sección.</div></div></details>
-      <details class="tool guide"><summary><b>Nuestra guía de autorregulación</b><span class="fn">Tablero de seguimiento de la meta.</span><span class="plus" aria-hidden="true">+</span></summary>
+      <details class="tool guide"><summary><b>Nuestra guía de autorregulación</b><span class="fn">Semáforo, temporizador y bitácora.</span><span class="plus" aria-hidden="true">+</span></summary>
         <div class="tool-body"><div><h4>Funciones que usamos</h4>Temporizador de bloques de 45 y 25 min, horario semanal que cuenta los bloques de cada uno, semáforo de objetivos, autoquiz de comprensión y bitácora descargable.</div><div><h4>Límite</h4>Guarda los datos solo en el navegador de cada uno; por eso el semáforo del equipo se copia en Miro cada domingo.</div></div></details>
     </div>
   </section>
 
   <!-- 8 · ASÍ LO CONSTRUIMOS -->
-  <section class="screen" id="construccion" data-title="Así lo construimos" aria-labelledby="t-cons" hidden>
+  <section class="screen" id="construccion" data-time="35" data-title="Así lo construimos" aria-labelledby="t-cons" hidden>
     <div class="head"><h2 id="t-cons">Así construimos este protocolo</h2></div>
-    <p class="lead">Primero en Miro y después en Genially. En el tablero, cada color de nota es un integrante: amarillo Sebastian, rojo Yulisa y verde Jhon. Las tarjetas grises son del equipo.</p>
+    <p class="lead">Primero en Miro, después en Genially. Cada color de nota es un integrante.</p>
     <ol class="timeline">
       <li><b>9 dic</b><span>Planteamos la estructura y armamos el tablero en Miro</span></li>
       <li><b>10 dic</b><span>Lluvia de ideas de los tres</span></li>
@@ -661,9 +656,9 @@
     </ol>
     <h3 style="margin:0 0 12px">De la lluvia de ideas al protocolo</h3>
     <div class="cols-3" style="margin-bottom:12px">
-      <div class="sheet person"><div class="avatar av-s" role="img" aria-label="Avatar de Sebastian"></div><div><h3>Sebastian</h3><p>Propuso bloques de tiempo en el calendario, porque nuestro problema es el cuándo.</p><p class="soft" style="margin:0">Quedó como la técnica principal.</p></div></div>
-      <div class="sheet person"><div class="avatar av-y" role="img" aria-label="Avatar de Yulisa"></div><div><h3>Yulisa</h3><p>Propuso el principio de Eisenhower y el método Alpen. Después pidió menos texto y más énfasis en la técnica de tiempo.</p><p class="soft" style="margin:0">Eisenhower quedó en la planeación del domingo y recortamos textos.</p></div></div>
-      <div class="sheet person"><div class="avatar av-j" role="img" aria-label="Avatar de Jhon"></div><div><h3>Jhon</h3><p>Propuso un tablero kanban con límite de tareas, y una meta con cronograma y responsables.</p><p class="soft" style="margin:0">Quedó en Miro, con máximo 2 tarjetas en «Haciendo», y en el plan con fechas.</p></div></div>
+      <div class="sheet person"><div class="avatar av-s" role="img" aria-label="Avatar de Sebastian"></div><div><h3>Sebastian</h3><p style="margin:0">Propuso bloques de tiempo. <span class="soft">Quedó como técnica principal.</span></p></div></div>
+      <div class="sheet person"><div class="avatar av-y" role="img" aria-label="Avatar de Yulisa"></div><div><h3>Yulisa</h3><p style="margin:0">Propuso Eisenhower y pidió menos texto. <span class="soft">Quedó en la planeación del domingo.</span></p></div></div>
+      <div class="sheet person"><div class="avatar av-j" role="img" aria-label="Avatar de Jhon"></div><div><h3>Jhon</h3><p style="margin:0">Propuso kanban con límite y cronograma. <span class="soft">Quedó en Miro y en el plan.</span></p></div></div>
     </div>
     <div class="actions" style="margin:0 0 26px"><button class="btn ghost" type="button" data-panel="p-fallas">Lo que nos ha fallado y cómo lo resolvemos</button></div>
     <div class="shots">
@@ -678,21 +673,17 @@
   </section>
 
   <!-- 9 · IA -->
-  <section class="screen" id="ia" data-title="Uso de la IA" aria-labelledby="t-ia" hidden>
+  <section class="screen" id="ia" data-time="35" data-title="Uso de la IA" aria-labelledby="t-ia" hidden>
     <h2 id="t-ia">Uso crítico y declarado de la IA</h2>
-    <p class="lead">La estructura del protocolo la planteamos nosotros tres. La IA nos ayudó a ordenar, redactar y montar lo que ya habíamos decidido, y todo lo que salió de ella pasó por nuestra revisión.</p>
+    <p class="lead">La estructura la planteamos nosotros. La IA nos ayudó a ordenarla y montarla, y todo pasó por nuestra revisión.</p>
     <div class="ia-flow">
       <div class="sheet fase nos">
         <span class="tag">1 · Nosotros</span>
         <h3>Lo que planteamos</h3>
-        <p class="soft">Antes de abrir la IA, en Miro y en la reunión.</p>
         <ul>
-          <li>El problema de fondo: con turnos que cambian, lo que nos falla es el <b>cuándo</b> estudiar.</li>
-          <li>Las técnicas: bloques de tiempo (Sebastian), principio de Eisenhower (Yulisa) y tablero kanban con límite de tareas (Jhon).</li>
-          <li>La meta de análisis de datos para el proyecto integrador y sus fechas.</li>
-          <li>Los cinco componentes, el ciclo semanal de domingo a domingo y la regla de que nada pasa a «Hecho» sin revisión de otro.</li>
-          <li>Los roles, el reparto y los acuerdos.</li>
-          <li>Qué retomar de nuestra guía de autorregulación: semáforo, bitácora y autoquiz.</li>
+          <li>El problema: con turnos que cambian, nos falla el <b>cuándo</b>.</li>
+          <li>Las técnicas: bloques, Eisenhower y kanban.</li>
+          <li>La meta, los cinco componentes, el ciclo semanal y los roles.</li>
         </ul>
         <div class="who-did" aria-label="Aportes por integrante">
           <span style="background:var(--s)"><i class="av av-s" aria-hidden="true"></i>Sebastian</span><span style="background:var(--y)"><i class="av av-y" aria-hidden="true"></i>Yulisa</span><span style="background:var(--j)"><i class="av av-j" aria-hidden="true"></i>Jhon</span>
@@ -701,37 +692,30 @@
       <div class="sheet fase ia">
         <span class="tag">2 · Apoyo de la IA</span>
         <h3>En qué nos ayudó</h3>
-        <p class="soft">Claude (Anthropic, modelo Claude Opus 5.5) en claude.ai, diciembre de 2026.</p>
+        <p class="soft">Claude Opus 5.5 (Anthropic), diciembre de 2026.</p>
         <ul>
-          <li>Recuperar de chats anteriores lo que ya teníamos de la guía, junto con el enunciado y la rúbrica.</li>
-          <li>Pasar nuestras ideas a borradores más claros y cortos.</li>
-          <li>Revisar el formato APA de las referencias.</li>
-          <li>Montar Miro, Genially y esta versión web siguiendo la estructura que le dimos.</li>
+          <li>Recuperar lo de la guía y la rúbrica.</li>
+          <li>Pulir nuestros borradores y el APA.</li>
+          <li>Montar Miro, Genially y esta página.</li>
         </ul>
       </div>
       <div class="sheet fase rev">
         <span class="tag">3 · Nosotros otra vez</span>
-        <h3>Lo que revisamos y decidimos</h3>
-        <p class="soft">Lo de la IA es un borrador hasta que otro lo aprueba.</p>
+        <h3>Lo que corregimos</h3>
         <ul>
-          <li>La meta: la IA la planteó a cuatro semanas y la cerramos el 23 de diciembre.</li>
-          <li>Los horarios, contra los turnos de cada uno.</li>
-          <li>Los datos de UCI y cada DOI, abriendo la fuente.</li>
-          <li>El diseño y la duración: recortamos textos para que el recorrido tome menos de 5 minutos.</li>
+          <li>La meta: la IA la puso a cuatro semanas; la cerramos el 23.</li>
+          <li>Horarios, datos de UCI y cada DOI.</li>
+          <li>Textos recortados a 5 minutos.</li>
         </ul>
-        <div class="actions" style="margin-top:14px"><button class="btn ghost" type="button" data-panel="p-validacion">Qué revisamos y qué corregimos</button></div>
       </div>
     </div>
     <div class="ia-rule">
       <svg width="28" height="28" viewBox="0 0 34 34" aria-hidden="true" style="flex:none"><path d="M17 4a13 13 0 1 1-12.3 8.8" fill="none" stroke="#2E8B57" stroke-width="3" stroke-linecap="round"/><path d="M2 8.5 4.9 13l4.6-2.4" fill="none" stroke="#2E8B57" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/></svg>
-      <p><b>Misma regla que el resto del protocolo:</b> lo que sale de la IA va a Miro como tarjeta, otro integrante lo revisa y las decisiones se toman en la reunión del domingo.</p>
+      <p><b>Misma regla de «Hecho»:</b> lo que sale de la IA lo revisa otro integrante y se decide el domingo.</p>
     </div>
-
-    <h3 class="section">Qué aprendimos</h3>
-    <div class="ia-learn">
-      <div class="sheet"><h3>Para el aprendizaje autónomo</h3><p>Nos ahorró tiempo recuperando lo de semanas anteriores, pero no conoce nuestros turnos ni nuestras dificultades. Eso solo lo podíamos poner nosotros.</p></div>
-      <div class="sheet"><h3>Para el trabajo en equipo</h3><p>Al principio solo uno le escribía y el tablero quedó con las notas de Sebastian. Cuando Yulisa y Jhon pusieron las suyas, entraron Eisenhower y el kanban. La IA no reemplaza la lluvia de ideas.</p></div>
-      <div class="sheet"><h3>Sus límites</h3><p>Escribe más de lo que cabe en 5 minutos, descuadró el diseño y propone fechas sin saber de nuestras fiestas. Hay que abrir cada fuente antes de creerle.</p></div>
+    <div class="actions">
+      <button class="btn ghost" type="button" data-panel="p-validacion">Qué revisamos y qué corregimos</button>
+      <button class="btn ghost" type="button" data-panel="p-aprendimos">Qué aprendimos</button>
     </div>
   </section>
 
@@ -794,6 +778,9 @@
 <dialog class="panel" id="p-tiempo" aria-labelledby="h-tiempo">
   <div class="panel-head"><h2 id="h-tiempo">Bloques de tiempo: detalles</h2><button class="close" type="button" data-close>Cerrar</button></div>
   <div class="panel-body">
+    <h3>Dónde la aplicamos</h3>
+    <p><b>En el estudio:</b> los 4 bloques semanales de cada uno van a la meta de análisis de datos.</p>
+    <p><b>En las responsabilidades académicas:</b> las entregas, foros y parciales de las otras materias se agendan primero, con su fecha, y los bloques de la meta se acomodan alrededor. Compartimos el calendario entre los tres.</p>
     <h3>¿Por qué no solo Pomodoro?</h3>
     <p>Pomodoro organiza lo que pasa dentro de una sesión, pero no dice cuándo va a ocurrir. Con tres horarios de trabajo distintos, nuestro problema es el cuándo. Por eso agendamos bloques y, adentro, seguimos con los 45 o 25 minutos que acordamos en la guía.</p>
     <h3>Si se cae un bloque</h3>
@@ -859,6 +846,8 @@
 <dialog class="panel" id="p-canales" aria-labelledby="h-canales">
   <div class="panel-head"><h2 id="h-canales">Canales, aportes y si alguien no cumple</h2><button class="close" type="button" data-close>Cerrar</button></div>
   <div class="panel-body">
+    <h3>Participación</h3>
+    <p>Cada uno redacta una parte y revisa la de otro. En Miro, cada color de nota es un integrante. Sebastian da pistas de Python sin hacer la parte del otro, y Yulisa deja cada decisión escrita en Miro.</p>
     <h3>Cómo nos comunicamos</h3>
     <div class="tbl-wrap"><table class="tbl">
       <thead><tr><th>Canal</th><th>Para qué</th></tr></thead>
@@ -939,6 +928,18 @@
   </div>
 </dialog>
 
+<dialog class="panel" id="p-aprendimos" aria-labelledby="h-aprendimos">
+  <div class="panel-head"><h2 id="h-aprendimos">Qué aprendimos usando la IA</h2><button class="close" type="button" data-close>Cerrar</button></div>
+  <div class="panel-body">
+    <h3>Para el aprendizaje autónomo</h3>
+    <p>Nos ahorró tiempo recuperando lo de semanas anteriores, pero no conoce nuestros turnos ni nuestras dificultades. Eso solo lo podíamos poner nosotros.</p>
+    <h3>Para el trabajo en equipo</h3>
+    <p>Al principio solo uno le escribía y el tablero quedó con las notas de Sebastian. Cuando Yulisa y Jhon pusieron las suyas, entraron Eisenhower y el kanban. La IA no reemplaza la lluvia de ideas.</p>
+    <h3>Sus límites</h3>
+    <p>Escribe más de lo que cabe en 5 minutos, descuadró el diseño y propone fechas sin saber de nuestras fiestas. Hay que abrir cada fuente antes de creerle.</p>
+  </div>
+</dialog>
+
 <dialog class="panel" id="p-validacion" aria-labelledby="h-validacion">
   <div class="panel-head"><h2 id="h-validacion">Qué revisamos y qué corregimos</h2><button class="close" type="button" data-close>Cerrar</button></div>
   <div class="panel-body">
@@ -968,6 +969,19 @@
   const main = document.getElementById('main');
   let current = 0;
 
+  // Tiempo estimado por pantalla (en segundos, suman 5 min)
+  const secs = screens.map(s => +s.dataset.time || 0);
+  const fmt = t => t < 60 ? t + ' s' : Math.floor(t / 60) + ' min' + (t % 60 ? ' ' + (t % 60) + ' s' : '');
+  const clock = '<svg width="14" height="14" viewBox="0 0 16 16" aria-hidden="true"><circle cx="8" cy="8" r="6.5" fill="none" stroke="currentColor" stroke-width="1.6"/><path d="M8 4.5V8l2.4 1.6" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/></svg>';
+  screens.forEach(s => {
+    const h = s.querySelector('h1, h2');
+    if (!h) return;
+    const badge = document.createElement('p');
+    badge.className = 'time-badge';
+    badge.innerHTML = clock + (s.dataset.time ? 'Lectura ≈ ' + fmt(+s.dataset.time) : 'Para consultar');
+    (h.closest('.head') || h).before(badge);
+  });
+
   screens.forEach((s, i) => {
     const b = document.createElement('button');
     b.type = 'button'; b.className = 'tab'; b.textContent = s.dataset.title; b.dataset.go = s.id;
@@ -991,7 +1005,8 @@
       else t.removeAttribute('aria-current');
     });
     bar.style.width = ((i + 1) / screens.length * 100) + '%';
-    count.innerHTML = (i + 1) + ' de ' + screens.length + '<small>' + screens[i].dataset.title + '</small>';
+    const left = secs.slice(i).reduce((a, b) => a + b, 0);
+    count.innerHTML = (i + 1) + ' de ' + screens.length + '<small>' + (left ? 'Quedan ≈ ' + fmt(left) + ' de 5 min' : 'Fin del recorrido') + '</small>';
     prev.disabled = i === 0;
     prev.title = i === 0 ? '' : 'Ir a ' + screens[i - 1].dataset.title;
     if (i === screens.length - 1) next.textContent = 'Volver al inicio';
