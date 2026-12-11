@@ -113,6 +113,13 @@
   .btn.ghost { background: transparent; color: var(--ink); }
   .btn.ghost:hover { background: rgba(28,39,64,.07); }
   .actions { display: flex; flex-wrap: wrap; gap: 10px; margin-top: 24px; }
+  /* Botones que abren un panel: llevan un + para que se note que hay más */
+  .btn[data-panel]::after {
+    content: "+"; display: inline-grid; place-items: center; width: 20px; height: 20px; border-radius: 50%;
+    background: var(--ink); color: #fff; font-weight: 800; font-size: .95rem; line-height: 1;
+  }
+  .btn, .comp, .step, .tab, .chip, .blk { transition: background-color .15s, border-color .15s, transform .15s, box-shadow .15s; }
+  .btn:active, .comp:active, .step:active { transform: translateY(1px); }
 
   /* Inicio */
   .hero { display: grid; grid-template-columns: 1.05fr 1fr; gap: 42px; align-items: center; }
@@ -126,7 +133,10 @@
     background: var(--card); border: 1px solid var(--line); border-radius: var(--r-m);
     padding: 12px 14px; color: var(--ink);
   }
-  .comp:hover { border-color: var(--ink); }
+  .comp { position: relative; padding-right: 30px; }
+  .comp::after { content: "→"; position: absolute; right: 12px; top: 12px; color: var(--muted); transition: transform .15s, color .15s; }
+  .comp:hover { border-color: var(--ink); transform: translateY(-2px); box-shadow: 0 10px 18px -14px rgba(28,39,64,.55); }
+  .comp:hover::after { color: var(--ink); transform: translateX(3px); }
   .comp b { display: block; font-family: var(--head); font-weight: 600; font-size: 1.02rem; line-height: 1.2; }
   .comp span { font-size: .85rem; color: var(--muted); }
 
@@ -170,6 +180,9 @@
     text-align: left; font: inherit; cursor: pointer; color: var(--ink);
     background: var(--card); border: 1px solid var(--line); border-radius: var(--r-m); padding: 14px 16px;
   }
+  .step:hover { border-color: var(--ink); }
+  .blk:hover { transform: translateY(-1px); box-shadow: 0 4px 8px -4px rgba(28,39,64,.45); }
+  details.tool summary:hover b { text-decoration: underline; text-underline-offset: 3px; }
   .step[aria-pressed="true"] { border-color: var(--ink); box-shadow: inset 0 0 0 1px var(--ink); }
   .step .n { font-family: var(--head); font-weight: 800; font-size: 1.5rem; line-height: 1; margin-right: 8px; }
   .step b { font-family: var(--head); font-weight: 600; font-size: 1.05rem; }
@@ -265,10 +278,31 @@
   .shot figcaption { font-weight: 700; margin-top: 8px; text-align: center; }
 
   /* IA */
-  .ia-grid { display: grid; grid-template-columns: 1fr 1.1fr; gap: 22px; }
-  .ia-grid .sheet + .sheet { margin-top: 0; }
-  .learned dt { font-weight: 700; margin-top: 10px; }
-  .learned dd { margin: 2px 0 0; }
+  .ia-flow { display: grid; grid-template-columns: 1.15fr 1fr 1fr; gap: 18px; align-items: start; counter-reset: fase; }
+  .fase { position: relative; }
+  .fase .tag { display: inline-block; font-size: .78rem; font-weight: 700; letter-spacing: .04em; text-transform: uppercase; padding: 3px 10px; border-radius: 999px; margin-bottom: 10px; }
+  .fase h3 { margin-bottom: 6px; }
+  .fase > p.soft { margin-bottom: 12px; }
+  .fase ul { margin: 0; padding-left: 1.1em; font-size: .96rem; }
+  .fase li { margin-bottom: 8px; }
+  .fase li:last-child { margin-bottom: 0; }
+  .fase.nos { border: 2px solid var(--ink); box-shadow: 0 12px 24px -18px rgba(28,39,64,.6); }
+  .fase.nos .tag { background: var(--ink); color: #fff; }
+  .fase.ia { background: #F1EEF8; border-color: #D9D0EC; }
+  .fase.ia .tag { background: #DCD3F0; color: #3F2F6B; }
+  .fase.rev .tag { background: #DDEFE4; color: #1F6140; }
+  .fase + .fase::before {
+    content: "→"; position: absolute; left: -16px; top: 22px; width: 14px; text-align: center;
+    font-weight: 800; color: var(--muted);
+  }
+  .who-did { display: flex; flex-wrap: wrap; gap: 6px; margin-top: 12px; }
+  .who-did span { font-size: .8rem; padding: 2px 9px; border-radius: 999px; }
+  .ia-rule { margin-top: 18px; display: flex; gap: 14px; align-items: center; background: #E9F1EC; border: 1px dashed #8FB5A1; border-radius: var(--r-m); padding: 12px 16px; }
+  .ia-rule p { margin: 0; }
+  .ia-learn { display: grid; grid-template-columns: repeat(3, 1fr); gap: 18px; margin-top: 18px; }
+  .ia-learn h3 { font-size: 1.02rem; margin-bottom: 6px; }
+  .ia-learn p { margin: 0; font-size: .95rem; }
+  h3.section { margin: 30px 0 0; font-size: 1.25rem; }
 
   /* Referencias */
   .refs { columns: 2; column-gap: 36px; font-size: .9rem; padding: 0; margin: 0; list-style: none; }
@@ -288,6 +322,9 @@
     color: var(--ink); background: var(--paper); box-shadow: 0 30px 80px -20px rgba(28,39,64,.55);
   }
   dialog.panel::backdrop { background: rgba(28,39,64,.45); }
+  dialog.panel[open] { animation: abre .2s ease-out; }
+  @keyframes abre { from { opacity: 0; transform: translateY(10px) scale(.98); } to { opacity: 1; transform: none; } }
+  .close:hover { background: var(--ink); color: #fff; }
   .panel-head { position: sticky; top: 0; background: var(--paper); display: flex; justify-content: space-between; align-items: center; gap: 12px; padding: 18px 24px 12px; border-bottom: 1px solid var(--line); }
   .panel-head h2 { font-size: 1.5rem; }
   .panel-body { padding: 18px 24px 26px; }
@@ -307,11 +344,15 @@
   .count { color: var(--muted); font-size: .92rem; }
   .pager .btn[disabled] { opacity: .35; cursor: default; }
   .kbd { font-size: .8rem; color: var(--muted); }
+  .count { text-align: center; }
+  .count small { display: block; font-size: .78rem; }
+  .next-name { font-weight: 400; opacity: .85; }
 
   footer.credits { font-size: .82rem; color: var(--muted); text-align: center; padding: 0 20px 90px; }
 
   @media (max-width: 960px) {
-    .hero, .cols, .semaforo, .ia-grid { grid-template-columns: 1fr; }
+    .hero, .cols, .semaforo, .ia-flow, .ia-learn { grid-template-columns: 1fr; }
+    .fase + .fase::before { content: "↓"; left: 50%; top: -19px; transform: translateX(-50%); }
     .components { grid-template-columns: repeat(2, 1fr); }
     .cols-3, .smart, .aspects { grid-template-columns: 1fr 1fr; }
     .timeline { grid-template-columns: 1fr; gap: 0; }
@@ -333,6 +374,8 @@
     .blk small, .blk .full { display: none; }
     .blk .ini { display: inline; }
     .brand { display: none; }
+    .next-name, .count small { display: none; }
+    .btn[data-panel] { width: 100%; justify-content: space-between; }
   }
   @media (prefers-reduced-motion: reduce) {
     *, *::before, *::after { animation: none !important; transition: none !important; }
@@ -594,9 +637,9 @@
     <div class="head"><h2 id="t-cons">Así construimos este protocolo</h2></div>
     <p class="lead">Primero en Miro y después en Genially. En el tablero, cada color de nota es un integrante: amarillo Sebastian, rojo Yulisa y verde Jhon. Las tarjetas grises son del equipo.</p>
     <ol class="timeline">
-      <li><b>9 dic</b><span>Tablero en Miro y estructura</span></li>
+      <li><b>9 dic</b><span>Planteamos la estructura y armamos el tablero en Miro</span></li>
       <li><b>10 dic</b><span>Lluvia de ideas de los tres</span></li>
-      <li><b>11 dic</b><span>Cada uno redacta su parte y validamos lo de la IA</span></li>
+      <li><b>11 dic</b><span>Cada uno redacta su parte y revisamos lo que nos ayudó a pulir la IA</span></li>
       <li><b>12 dic</b><span>Montaje y revisión cruzada de textos</span></li>
       <li><b>13 dic</b><span>Recorrido con cronómetro y capturas</span></li>
     </ol>
@@ -621,39 +664,58 @@
   <!-- 9 · IA -->
   <section class="screen" id="ia" data-title="Uso de la IA" aria-labelledby="t-ia" hidden>
     <h2 id="t-ia">Uso crítico y declarado de la IA</h2>
-    <p class="lead">Lo que hizo la IA, lo que revisamos nosotros y lo que nos dejó para aprender solos y en equipo.</p>
-    <div class="ia-grid">
-      <div class="sheet" style="background:#F1EEF8;border-color:#D9D0EC">
-        <h3>Herramienta y propósito</h3>
-        <p>Claude (Anthropic, modelo Claude Opus 5.5) en claude.ai, en diciembre de 2026. La usamos para recuperar lo de la guía, organizar mejor la información, redactar borradores, revisar referencias, planear Miro y montar la infografía y esta versión web.</p>
-        <h3 style="margin-top:16px">Qué le pedimos</h3>
-        <p>Buscar en chats anteriores lo que ya teníamos, con el enunciado y la rúbrica; armar la infografía en Genially; pasar a Miro los aportes de Sebastian dejando espacio para Yulisa y Jhon, llevar sus ideas al protocolo y acomodar el diseño.</p>
-        <h3 style="margin-top:16px">Cómo la usamos en equipo</h3>
-        <p>Lo que sale de la IA es un borrador y sigue la misma regla de «Hecho»: otro integrante lo revisa y las decisiones se toman en la reunión del domingo.</p>
-      </div>
-      <div>
-        <div class="sheet">
-          <h3>Qué generó la IA y qué revisamos</h3>
-          <ul class="plain">
-            <li>La estructura de las ideas que habíamos planteado, el ciclo semanal y las páginas de detalle.</li>
-            <li>Borradores de la meta, los roles, los acuerdos y los compromisos.</li>
-            <li>La tabla de herramientas, el tablero de Miro, el montaje en Genially y esta página.</li>
-            <li>Revisamos a mano horarios, datos de UCI, referencias, diseño y tiempo de recorrido.</li>
-          </ul>
-          <div class="actions" style="margin-top:12px"><button class="btn ghost" type="button" data-panel="p-validacion">Qué revisamos y qué corregimos</button></div>
-        </div>
-        <div class="sheet" style="margin-top:16px">
-          <h3>Qué aprendimos</h3>
-          <dl class="learned" style="margin:0">
-            <dt>Para el aprendizaje autónomo</dt>
-            <dd>Recuperó en minutos la información de semanas anteriores y nos obligó a escribir la meta con fecha e indicadores, pero no conoce nuestros turnos: los horarios los ajustamos nosotros.</dd>
-            <dt>Para el trabajo en equipo</dt>
-            <dd>Armó rápido Miro y Genially, pero como solo uno le escribía, el tablero quedó al principio con las notas de Sebastian. Cuando Yulisa y Jhon pusieron las suyas, el principio de Eisenhower y el tablero kanban entraron al protocolo.</dd>
-            <dt>Sus límites</dt>
-            <dd>Escribe más de lo que cabe en 5 minutos, descuadró el diseño y hay que abrir cada fuente antes de creerle.</dd>
-          </dl>
+    <p class="lead">La estructura del protocolo la planteamos nosotros tres. La IA nos ayudó a ordenar, redactar y montar lo que ya habíamos decidido, y todo lo que salió de ella pasó por nuestra revisión.</p>
+    <div class="ia-flow">
+      <div class="sheet fase nos">
+        <span class="tag">1 · Nosotros</span>
+        <h3>Lo que planteamos</h3>
+        <p class="soft">Antes de abrir la IA, en Miro y en la reunión.</p>
+        <ul>
+          <li>El problema de fondo: con turnos que cambian, lo que nos falla es el <b>cuándo</b> estudiar.</li>
+          <li>Las técnicas: bloques de tiempo (Sebastian), principio de Eisenhower (Yulisa) y tablero kanban con límite de tareas (Jhon).</li>
+          <li>La meta de análisis de datos para el proyecto integrador y sus fechas.</li>
+          <li>Los cinco componentes, el ciclo semanal de domingo a domingo y la regla de que nada pasa a «Hecho» sin revisión de otro.</li>
+          <li>Los roles, el reparto y los acuerdos.</li>
+          <li>Qué retomar de nuestra guía de autorregulación: semáforo, bitácora y autoquiz.</li>
+        </ul>
+        <div class="who-did" aria-label="Aportes por integrante">
+          <span style="background:var(--s)">Sebastian</span><span style="background:var(--y)">Yulisa</span><span style="background:var(--j)">Jhon</span>
         </div>
       </div>
+      <div class="sheet fase ia">
+        <span class="tag">2 · Apoyo de la IA</span>
+        <h3>En qué nos ayudó</h3>
+        <p class="soft">Claude (Anthropic, modelo Claude Opus 5.5) en claude.ai, diciembre de 2026.</p>
+        <ul>
+          <li>Recuperar de chats anteriores lo que ya teníamos de la guía, junto con el enunciado y la rúbrica.</li>
+          <li>Pasar nuestras ideas a borradores más claros y cortos.</li>
+          <li>Revisar el formato APA de las referencias.</li>
+          <li>Montar Miro, Genially y esta versión web siguiendo la estructura que le dimos.</li>
+        </ul>
+      </div>
+      <div class="sheet fase rev">
+        <span class="tag">3 · Nosotros otra vez</span>
+        <h3>Lo que revisamos y decidimos</h3>
+        <p class="soft">Lo de la IA es un borrador hasta que otro lo aprueba.</p>
+        <ul>
+          <li>La meta: la IA la planteó a cuatro semanas y la cerramos el 23 de diciembre.</li>
+          <li>Los horarios, contra los turnos de cada uno.</li>
+          <li>Los datos de UCI y cada DOI, abriendo la fuente.</li>
+          <li>El diseño y la duración: recortamos textos para que el recorrido tome menos de 5 minutos.</li>
+        </ul>
+        <div class="actions" style="margin-top:14px"><button class="btn ghost" type="button" data-panel="p-validacion">Qué revisamos y qué corregimos</button></div>
+      </div>
+    </div>
+    <div class="ia-rule">
+      <svg width="28" height="28" viewBox="0 0 34 34" aria-hidden="true" style="flex:none"><path d="M17 4a13 13 0 1 1-12.3 8.8" fill="none" stroke="#2E8B57" stroke-width="3" stroke-linecap="round"/><path d="M2 8.5 4.9 13l4.6-2.4" fill="none" stroke="#2E8B57" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/></svg>
+      <p><b>Misma regla que el resto del protocolo:</b> lo que sale de la IA va a Miro como tarjeta, otro integrante lo revisa y las decisiones se toman en la reunión del domingo.</p>
+    </div>
+
+    <h3 class="section">Qué aprendimos</h3>
+    <div class="ia-learn">
+      <div class="sheet"><h3>Para el aprendizaje autónomo</h3><p>Nos ahorró tiempo recuperando lo de semanas anteriores, pero no conoce nuestros turnos ni nuestras dificultades. Eso solo lo podíamos poner nosotros.</p></div>
+      <div class="sheet"><h3>Para el trabajo en equipo</h3><p>Al principio solo uno le escribía y el tablero quedó con las notas de Sebastian. Cuando Yulisa y Jhon pusieron las suyas, entraron Eisenhower y el kanban. La IA no reemplaza la lluvia de ideas.</p></div>
+      <div class="sheet"><h3>Sus límites</h3><p>Escribe más de lo que cabe en 5 minutos, descuadró el diseño y propone fechas sin saber de nuestras fiestas. Hay que abrir cada fuente antes de creerle.</p></div>
     </div>
   </section>
 
@@ -887,6 +949,7 @@
   const count = document.getElementById('count');
   const prev = document.getElementById('prev');
   const next = document.getElementById('next');
+  const main = document.getElementById('main');
   let current = 0;
 
   screens.forEach((s, i) => {
@@ -912,9 +975,11 @@
       else t.removeAttribute('aria-current');
     });
     bar.style.width = ((i + 1) / screens.length * 100) + '%';
-    count.textContent = (i + 1) + ' de ' + screens.length;
+    count.innerHTML = (i + 1) + ' de ' + screens.length + '<small>' + screens[i].dataset.title + '</small>';
     prev.disabled = i === 0;
-    next.textContent = i === screens.length - 1 ? 'Volver al inicio' : 'Siguiente';
+    prev.title = i === 0 ? '' : 'Ir a ' + screens[i - 1].dataset.title;
+    if (i === screens.length - 1) next.textContent = 'Volver al inicio';
+    else next.innerHTML = '<span>Siguiente<span class="next-name">: ' + screens[i + 1].dataset.title + '</span></span><span aria-hidden="true">→</span>';
     document.title = screens[i].dataset.title + " | Protocolo del Equipo 1";
     if (push && location.hash !== '#' + ids[i]) {
       try { history.pushState(null, '', '#' + ids[i]); } catch (err) { /* vista previa en marco: se navega sin cambiar la dirección */ }
@@ -941,6 +1006,20 @@
     if (e.key === 'ArrowRight') { e.preventDefault(); next.click(); }
     if (e.key === 'ArrowLeft' && current > 0) { e.preventDefault(); prev.click(); }
   });
+  // Deslizar con el dedo para cambiar de pantalla en el celular
+  let tx = null, ty = 0;
+  main.addEventListener('touchstart', e => {
+    if (e.target.closest('input, .tabs, .tbl-wrap, .week-grid')) { tx = null; return; }
+    tx = e.touches[0].clientX; ty = e.touches[0].clientY;
+  }, { passive: true });
+  main.addEventListener('touchend', e => {
+    if (tx === null) return;
+    const dx = e.changedTouches[0].clientX - tx, dy = e.changedTouches[0].clientY - ty;
+    tx = null;
+    if (Math.abs(dx) < 70 || Math.abs(dx) < Math.abs(dy) * 1.5) return;
+    if (dx < 0) next.click(); else if (current > 0) prev.click();
+  }, { passive: true });
+
   function fromHash() {
     let id = 'inicio';
     try { id = location.hash.slice(1) || 'inicio'; } catch (err) {}
@@ -1033,9 +1112,18 @@
   // Lista «Ya puedo…»
   const ya = [...document.querySelectorAll('.checks input')];
   const yaCount = document.getElementById('ya-count');
-  ya.forEach(c => c.addEventListener('change', () => {
+  function yaUpdate() {
     const n = ya.filter(x => x.checked).length;
     yaCount.textContent = n === ya.length ? 'Llevas 4 de 4: meta cumplida en comprensión.' : 'Llevas ' + n + ' de 4.';
+  }
+  try {
+    const saved = JSON.parse(localStorage.getItem('equipo1-ya') || '[]');
+    ya.forEach((c, k) => { c.checked = !!saved[k]; });
+  } catch (err) {}
+  yaUpdate();
+  ya.forEach(c => c.addEventListener('change', () => {
+    yaUpdate();
+    try { localStorage.setItem('equipo1-ya', JSON.stringify(ya.map(x => x.checked))); } catch (err) {}
   }));
 
   // Imprimir o guardar en PDF
